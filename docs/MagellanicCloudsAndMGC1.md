@@ -6,13 +6,13 @@ Each existing body has one appended `GalacticDiskDefinition`. The original body 
 
 The volumetric model has a dominant stellar bar, blue diffuse disk, one weak broad arm, and scattered dust and star-forming regions. The representative plane uses inclination 25.86 degrees and line-of-nodes PA 149.23 degrees from [Choi et al. (2018)](https://arxiv.org/abs/1804.07765). The existing barycenter is retained; their fitted center differs from this body position.
 
-The 5-kpc display radius, bar sky PA 115 degrees, bar dimensions, arm phase, clumps and exposure are visual estimates. The renderer's bar is centered, so the observed offset, warp, outer low-surface-brightness populations and full disturbed morphology are not reproduced. Its 18,000 points sample stellar light rather than count individual real stars.
+The 5-kpc display radius, bar sky PA 115 degrees, bar dimensions, arm phase, clumps and exposure are visual estimates. The renderer's bar is centered, so the observed offset, warp, outer low-surface-brightness populations and full disturbed morphology are not reproduced. Its 80,000 points sample stellar light rather than count individual real stars. Renderer V2 adds unresolved grain, a varied weak spur and finer dust structure; the volume uses 256 steps and 256 cloud resolution. See [the V2 appearance notes](ManualGalaxyRendererV2.md).
 
 ## Small Magellanic Cloud
 
 The volumetric definition approximates an elongated, deep stellar cloud with a bar-like concentration, scattered dust and faint luminous knots. It has no spiral arms. A 45-degree bar sky angle is consistent with the approximate orientation discussed by [Lobo Gomes et al. (2015)](https://arxiv.org/abs/1504.02104). [Cepheid morphology](https://doi.org/10.1093/mnras/stz2328) and [the VMC expansion analysis](https://doi.org/10.1051/0004-6361/202659431) show why a single thin rotating disk is inadequate.
 
-The 3-kpc display radius, sky axis ratio 0.65, line-of-sight Gaussian sigma 3 kpc, colors and clumps are estimates. Local Y is placed along the sightline: the registry's zero inclination describes this modeling convention, not a measured face-on disk or dynamical axis. Different populations trace different structures. The 12,000 points are representative samples.
+The 3-kpc display radius, sky axis ratio 0.65, line-of-sight Gaussian sigma 3 kpc, colors and clumps are estimates. Local Y is placed along the sightline: the registry's zero inclination describes this modeling convention, not a measured face-on disk or dynamical axis. Different populations trace different structures. The 50,000 points are representative samples. Renderer V2 adds unresolved grain and fine dust texture without introducing spiral arms; the volume uses 256 steps and 256 cloud resolution.
 
 ## MGC1
 
@@ -36,4 +36,4 @@ The cloud interiors use opacity multiplier 0.2; MGC1 uses 1 to keep its stars vi
 
 The final configurations were rendered with the current GalacticDisk source and packaged shaders in an isolated Unity project. The previews use an enlarged, normalized-scale camera and substitute KSP APIs; they are not a live-game test. MGC1 generated all 25,000 particles, passed the spherical-distribution check, and its sampled projected half-radius was within 0.43 percent of the Gaussian expectation. Independent checks verify the physical scale, sky orientation, LMC bar angle and preservation of existing body content.
 
-The legacy-host orbit test now checks the absolute 100-pc core cap and that the SOI excludes Sol. Its former 0.1-percent-of-distance threshold rejected the LMC's unchanged 100-pc SOI at its nearby distance; no physical setting was changed to accommodate the test. The other 77 available regression cases passed, and all four orientation/legacy-host tests passed after this correction. The retired fictional Unknown object is excluded from the active manual registry and validation; its old configuration is not required or recreated.
+Legacy-host orbit validation checks the absolute 100-pc core cap and that the SOI excludes Sol. A relative-distance cut alone would reject the LMC's unchanged compact SOI at its nearby distance. The retired fictional Unknown object is excluded from the active manual registry and validation; its old configuration is not required or recreated.

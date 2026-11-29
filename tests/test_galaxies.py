@@ -353,9 +353,10 @@ class InstalledDiskOrientationTests(unittest.TestCase):
                 node=node_contents(text[match.start():],"GalacticDiskDefinition")
                 values=dict(re.findall(r"(?m)^\s*(\w+)\s*=\s*([^\r\n]+)",node))
                 installed.append(values["planet"].strip())
-                self.assertEqual(values["alignRotationToOrbit"].strip(),"false")
+                # GalaxyConfig uses bool.TryParse, which accepts either case.
+                self.assertEqual(values["alignRotationToOrbit"].strip().casefold(),"false")
                 self.assertEqual(float(values["rotationPeriod"]),0)
-                self.assertEqual(values["spinAroundDiskAxis"].strip(),"true")
+                self.assertEqual(values["spinAroundDiskAxis"].strip().casefold(),"true")
         self.assertEqual(set(installed),reviewed)
         self.assertEqual(len(installed),len(reviewed))
 

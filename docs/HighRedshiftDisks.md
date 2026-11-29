@@ -36,7 +36,7 @@ The local Y axis faces the observer and X follows the adopted sky major axis, us
 
 ## Display choices and maintenance
 
-The detected rest-UV light arrives in the infrared. Pale blue maps that light into visible display colors, allowing these hosts to be inspected in the game; it is not their naked-eye color. Exposure, star particle brightness, depth and fine structure are estimates. The 2,000 points per host are display samples, not a star count. GN-z11's existing accretion effect is not photometrically matched to its host. At their true apparent sizes, both galaxies are unresolved at ordinary field of view; zooming or approaching is needed to inspect the envelope.
+The detected rest-UV light arrives in the infrared. Pale blue maps that light into visible display colors, allowing these hosts to be inspected in the game; it is not their naked-eye color. Exposure, depth and fine structure are estimates. Both hosts now use renderer V2 with subtle unresolved grain and zero mesh star samples, avoiding artificial individually resolved stars. Their measured Gaussian geometry is unchanged. Both request 256 volume steps and 256 cloud resolution; see [the V2 appearance notes](ManualGalaxyRendererV2.md). GN-z11's existing accretion effect is not photometrically matched to its host. At their true apparent sizes, both galaxies are unresolved at ordinary field of view; zooming or approaching is needed to inspect the envelope.
 
 Both definitions use the existing opacity presets: inside 0.2, daylight atmosphere 0.01, night atmosphere 0.65. Those are gameplay visibility settings.
 
