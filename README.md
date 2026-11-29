@@ -2,6 +2,8 @@
 
 This is a KSP planet pack (more like a universe pack) that adds systems found in the Milky Way galaxy and many other galaxies too! Join my modding server for updates about this and my other mods: [https://discord.gg/qgdEU2X6Xj](https://discord.gg/qgdEU2X6Xj)
 
+This mod was created with heavy AI assistance as no human is capable of handling thousands of galaxies, finding them, and creating Python3 scripts to add them to the mod.
+
 ## Installation
 To download the mod, do Download ZIP and put the RealGalacticSystems folder into your GameData.
 
